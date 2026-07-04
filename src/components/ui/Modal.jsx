@@ -1,6 +1,18 @@
+import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Modal({ isOpen, onClose, children, tintColor }) {
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -25,7 +37,7 @@ export default function Modal({ isOpen, onClose, children, tintColor }) {
             exit={{ scale: 0.94, opacity: 0, y: 20 }}
             transition={{ type: "spring", damping: 26, stiffness: 320 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative rounded-2xl border max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+            className="relative rounded-2xl border max-w-2xl w-full max-h-[85dvh] overflow-y-auto shadow-2xl"
             style={tintColor ? {
               borderColor: `${tintColor}30`,
               boxShadow: `0 25px 60px -12px ${tintColor}30, inset 0 1px 0 ${tintColor}20`,
