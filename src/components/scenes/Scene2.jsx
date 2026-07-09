@@ -10,7 +10,7 @@ export default function Scene2({ scenario, onLapor, onTangani }) {
       sceneId="house-fire"
       alt="Rumah terbakar dengan api dan asap - situasi darurat kebakaran"
     >
-      <div className="mt-auto mb-6 px-4 space-y-4">
+      <div className="mt-auto mb-6 md:mb-8 px-4 space-y-5">
         <DialogBox text={scenario.dialog} />
 
         <motion.div
@@ -25,7 +25,7 @@ export default function Scene2({ scenario, onLapor, onTangani }) {
               {scenario.buttonLapor}
             </span>
           </Button>
-          <Button variant="outline" size="lg" onClick={onTangani} fullWidth className="border-warning text-warning hover:bg-warning-soft">
+          <Button variant="outline" size="lg" onClick={onTangani} fullWidth className="border-warning/60 text-warning hover:bg-warning-soft hover:border-warning">
             <span className="inline-flex items-center gap-2">
               <FireExtinguisher size={18} weight="bold" />
               {scenario.buttonTangani}

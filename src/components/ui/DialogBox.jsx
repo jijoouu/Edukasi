@@ -6,37 +6,37 @@ export default function DialogBox({ text }) {
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.3, duration: 0.6, type: "spring" }}
+      transition={{ delay: 0.3, duration: 0.6, type: "spring", stiffness: 80, damping: 18 }}
       className="max-w-2xl mx-auto"
     >
-      {/* Character name tag */}
-      <div className="flex items-center gap-2 mb-1.5 ml-2">
-        <div className="w-7 h-7 bg-accent/20 rounded-full flex items-center justify-center text-accent">
+      <div className="flex items-center gap-2 mb-2 ml-2">
+        <div className="w-7 h-7 rounded-lg bg-accent/15 flex items-center justify-center text-accent border border-accent/20">
           <BookOpen size={14} weight="bold" />
         </div>
-        <div className="bg-surface-tertiary text-text-secondary text-xs font-medium px-3 py-1 rounded-full border border-border-default">
+        <div className="bg-surface-tertiary/80 text-text-secondary text-[11px] font-medium px-3 py-1 rounded-full border border-border-default tracking-wide">
           NARATOR
         </div>
       </div>
 
-      {/* Dialog box */}
-      <div className="bg-surface-secondary/90 backdrop-blur-sm rounded-xl px-5 py-4 border border-border-default relative overflow-hidden">
-        {/* Top accent line */}
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
+      <div className="relative">
+        <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-white/[0.06] to-transparent pointer-events-none" />
+        <div className="relative bg-surface-secondary/70 backdrop-blur-xl rounded-2xl px-5 py-5 border border-border-glass overflow-hidden shadow-[0_8px_32px_-8px_rgba(0,0,0,0.4)]">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
+          <div className="absolute inset-0 rounded-2xl border border-white/[0.02] pointer-events-none" />
 
-        <div className="flex items-start gap-3">
-          <span className="text-accent mt-0.5 shrink-0">
-            <ChatText size={20} weight="fill" />
-          </span>
-          <p className="text-text-primary text-sm md:text-base leading-relaxed">
-            {text}
+          <div className="flex items-start gap-3">
+            <span className="text-accent mt-0.5 shrink-0 opacity-80">
+              <ChatText size={20} weight="fill" />
+            </span>
+            <p className="text-text-primary text-[15px] md:text-base leading-relaxed tracking-wide">
+              {text}
+            </p>
+          </div>
+
+          <p className="text-text-muted text-[11px] mt-3 ml-9 font-mono tracking-wide">
+            &gt; Tekan tombol di bawah untuk merespon
           </p>
         </div>
-
-        {/* Subtle prompt */}
-        <p className="text-text-muted text-xs mt-3 ml-8">
-          Tekan tombol di bawah untuk merespon
-        </p>
       </div>
     </motion.div>
   );

@@ -110,7 +110,7 @@ export default function App() {
         key="feedbackModal"
         isOpen={scene === "popup"}
         onClose={handleBackToGame}
-        tintColor={popupData?.isSuccess ? "#dc2626" : "#f59e0b"}
+        tintColor={popupData?.isSuccess ? "#22c55e" : "#dc2626"}
       >
         {popupData && (
           <FeedbackPopup

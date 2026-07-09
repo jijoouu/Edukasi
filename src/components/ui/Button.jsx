@@ -2,13 +2,13 @@ import { motion } from "framer-motion";
 
 const variants = {
   emergency:
-    "bg-emergency hover:bg-emergency-hover text-white",
+    "bg-emergency hover:bg-emergency-hover text-white shadow-[0_4px_20px_-4px_rgba(239,68,68,0.25)] hover:shadow-[0_8px_30px_-4px_rgba(239,68,68,0.35)]",
   safe:
-    "bg-accent hover:bg-accent-hover text-white",
+    "bg-accent hover:bg-accent-hover text-white shadow-[0_4px_20px_-4px_rgba(16,185,129,0.25)] hover:shadow-[0_8px_30px_-4px_rgba(16,185,129,0.35)]",
   outline:
-    "border border-border-subtle text-text-primary hover:bg-surface-tertiary bg-surface-secondary",
+    "border border-border-subtle text-text-primary hover:bg-surface-tertiary bg-surface-secondary/80 backdrop-blur-sm hover:border-border-glass",
   ghost:
-    "text-text-secondary hover:text-text-primary hover:bg-surface-tertiary",
+    "text-text-secondary hover:text-text-primary hover:bg-surface-tertiary/50",
   secondary:
     "bg-accent hover:bg-accent-hover text-white",
 };
@@ -34,7 +34,8 @@ export default function Button({
       transition={{ type: "spring", stiffness: 400, damping: 20 }}
       onClick={onClick}
       className={`
-        rounded-full font-semibold cursor-pointer transition-colors duration-200 tracking-wide
+        rounded-full font-semibold cursor-pointer transition-all duration-200 tracking-wide
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-primary
         ${variants[variant]} ${sizes[size]}
         ${fullWidth ? "w-full" : ""}
         ${className}

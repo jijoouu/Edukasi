@@ -10,7 +10,7 @@ export default function Scene1({ scenario, onLapor, onTangani }) {
       sceneId="cat-tree"
       alt="Kucing terjebak di pohon - pemandangan luar ruangan cerah dengan rumah dan pohon"
     >
-      <div className="mt-auto mb-6 px-4 space-y-4">
+      <div className="mt-auto mb-6 md:mb-8 px-4 space-y-5">
         <DialogBox text={scenario.dialog} />
 
         <motion.div
