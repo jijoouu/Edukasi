@@ -65,15 +65,15 @@ function FeedbackCard({ icon, title, desc, index }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ delay: 0.25 + index * 0.06, duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
     >
-      <div className="p-px rounded-lg bg-gradient-to-b from-white/20 to-transparent h-full">
-        <div className="rounded-[calc(0.5rem-1px)] p-2.5 h-full backdrop-blur-xl bg-white/[0.06] border border-white/10">
+      <div className="p-px rounded-lg bg-gradient-to-b from-black/10 to-transparent h-full">
+        <div className="rounded-[calc(0.5rem-1px)] p-2.5 h-full backdrop-blur-xl bg-black/[0.04] border border-black/8">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-md flex items-center justify-center shrink-0 bg-white/15 text-white">
+            <div className="w-7 h-7 rounded-md flex items-center justify-center shrink-0 bg-black/10 text-black/70">
               <Icon size={13} />
             </div>
             <div className="min-w-0">
-              <h4 className="text-xs font-semibold text-white/90 tracking-tight">{title}</h4>
-              <p className="text-[10px] text-white/60 leading-tight mt-0.5">{desc}</p>
+              <h4 className="text-xs font-semibold text-black/80 tracking-tight">{title}</h4>
+              <p className="text-[10px] text-black/50 leading-tight mt-0.5">{desc}</p>
             </div>
           </div>
         </div>
@@ -87,11 +87,11 @@ export default function FeedbackPopup({ popupData, onLearn, onAction }) {
 
   const theme = isSuccess
     ? {
-        gradient: "linear-gradient(160deg, #08080c 0%, #0a1a0d 15%, #0d3b1a 30%, #1a5c2e 50%, #22a34a 70%, #2ed65e 85%, #4ade80 100%)",
+        gradient: "linear-gradient(160deg, #f8f9fa 0%, #f0fdf4 10%, #dcfce7 25%, #bbf7d0 45%, #86efac 65%, #4ade80 85%, #22c55e 100%)",
         badge: "Keputusan Tepat",
       }
     : {
-        gradient: "linear-gradient(160deg, #0d0d0d 0%, #1a0a0a 15%, #3b0d0d 30%, #7f1d1d 50%, #b91c1c 70%, #dc2626 85%, #f97316 100%)",
+        gradient: "linear-gradient(160deg, #f8f9fa 0%, #fef2f2 10%, #fee2e2 25%, #fecaca 45%, #fca5a5 65%, #f87171 85%, #ef4444 100%)",
         badge: "Evaluasi",
       };
 
@@ -100,9 +100,9 @@ export default function FeedbackPopup({ popupData, onLearn, onAction }) {
       className="relative p-5 md:p-7 md:pt-9 overflow-hidden"
       style={{ background: theme.gradient }}
     >
-      <div className="absolute inset-0 bg-white/[0.015] blur-3xl pointer-events-none" />
+      <div className="absolute inset-0 bg-black/[0.02] blur-3xl pointer-events-none" />
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.025]"
+        className="absolute inset-0 pointer-events-none opacity-[0.02]"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E")`,
           backgroundRepeat: "repeat",
@@ -110,7 +110,7 @@ export default function FeedbackPopup({ popupData, onLearn, onAction }) {
         }}
       />
       <div
-        className="absolute inset-0 pointer-events-none animate-grain opacity-[0.008]"
+        className="absolute inset-0 pointer-events-none animate-grain opacity-[0.006]"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
           backgroundSize: "200px 200px",
@@ -125,12 +125,12 @@ export default function FeedbackPopup({ popupData, onLearn, onAction }) {
           className="flex items-start gap-3 md:gap-4"
         >
           <div className="relative shrink-0">
-            <div className="absolute inset-0 w-10 h-10 md:w-12 md:h-12 rounded-xl blur-lg bg-white/30" />
-            <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center bg-white/15 backdrop-blur-sm border border-white/20">
+            <div className="absolute inset-0 w-10 h-10 md:w-12 md:h-12 rounded-xl blur-lg bg-black/20" />
+            <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-xl flex items-center justify-center bg-black/10 backdrop-blur-sm border border-black/15">
               {isSuccess ? (
-                <Trophy size={20} weight="fill" className="text-white" />
+                <Trophy size={20} weight="fill" className="text-emerald-700" />
               ) : (
-                <HandPalm size={20} weight="fill" className="text-white" />
+                <HandPalm size={20} weight="fill" className="text-red-700" />
               )}
             </div>
             <motion.div
@@ -142,7 +142,7 @@ export default function FeedbackPopup({ popupData, onLearn, onAction }) {
               className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-white/90 flex items-center justify-center shadow-lg"
             >
               {isSuccess ? (
-                <Sparkle size={9} weight="fill" className="text-orange-600" />
+                <Sparkle size={9} weight="fill" className="text-amber-600" />
               ) : (
                 <Warning size={9} weight="fill" className="text-amber-600" />
               )}
@@ -150,10 +150,10 @@ export default function FeedbackPopup({ popupData, onLearn, onAction }) {
           </div>
 
           <div className="min-w-0 pt-0.5">
-            <span className="inline-block text-[9px] font-semibold px-2.5 py-0.5 rounded mb-1.5 tracking-[0.15em] uppercase bg-white/15 text-white/90 backdrop-blur-sm border border-white/10">
+            <span className="inline-block text-[9px] font-semibold px-2.5 py-0.5 rounded mb-1.5 tracking-[0.15em] uppercase bg-black/10 text-black/70 backdrop-blur-sm border border-black/8">
               {theme.badge}
             </span>
-            <h2 className="text-sm md:text-base font-bold text-white leading-snug text-balance drop-shadow-sm">
+            <h2 className="text-sm md:text-base font-bold text-black/80 leading-snug text-balance drop-shadow-sm">
               {headline}
             </h2>
           </div>
@@ -163,10 +163,10 @@ export default function FeedbackPopup({ popupData, onLearn, onAction }) {
           initial={{ opacity: 0, x: -8, filter: "blur(2px)" }}
           animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
           transition={{ delay: 0.08, duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
-          className="relative rounded-lg p-3.5 md:p-4 backdrop-blur-sm bg-white/[0.05] border border-white/10"
+          className="relative rounded-lg p-3.5 md:p-4 backdrop-blur-sm bg-black/[0.04] border border-black/8"
         >
-          <div className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-white/20" />
-          <div className="pl-3.5 text-xs md:text-sm text-white/80 leading-relaxed space-y-2">
+          <div className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-black/15" />
+          <div className="pl-3.5 text-xs md:text-sm text-black/70 leading-relaxed space-y-2">
             {body.split("\n\n").map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -179,10 +179,10 @@ export default function FeedbackPopup({ popupData, onLearn, onAction }) {
           transition={{ delay: 0.14, duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
           className="flex items-start gap-2"
         >
-          <div className="w-5 h-5 rounded-md flex items-center justify-center shrink-0 bg-white/15 text-white backdrop-blur-sm border border-white/10">
+          <div className="w-5 h-5 rounded-md flex items-center justify-center shrink-0 bg-black/10 text-black/70 backdrop-blur-sm border border-black/8">
             <Question size={10} weight="bold" />
           </div>
-          <p className="text-xs md:text-sm font-semibold text-white/90 leading-snug drop-shadow-sm">
+          <p className="text-xs md:text-sm font-semibold text-black/80 leading-snug drop-shadow-sm">
             {subHeadline}
           </p>
         </motion.div>

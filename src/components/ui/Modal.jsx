@@ -23,11 +23,9 @@ export default function Modal({ isOpen, onClose, children, tintColor }) {
           transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{
-            backdropFilter: "blur(16px)",
-            WebkitBackdropFilter: "blur(16px)",
-            background: tintColor
-              ? `radial-gradient(ellipse at center, ${tintColor}18 0%, ${tintColor}08 50%, rgba(0,0,0,0.75) 100%)`
-              : "rgba(0, 0, 0, 0.75)",
+            backdropFilter: "blur(20px)",
+            WebkitBackdropFilter: "blur(20px)",
+            background: "rgba(0, 0, 0, 0.6)",
           }}
           onClick={onClose}
         >

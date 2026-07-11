@@ -19,10 +19,10 @@ export default function DialogBox({ text }) {
       </div>
 
       <div className="relative">
-        <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-white/[0.06] to-transparent pointer-events-none" />
+        <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-black/[0.04] to-transparent pointer-events-none" />
         <div className="relative bg-surface-secondary/70 backdrop-blur-xl rounded-2xl px-5 py-5 border border-border-glass overflow-hidden shadow-[0_8px_32px_-8px_rgba(0,0,0,0.4)]">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
-          <div className="absolute inset-0 rounded-2xl border border-white/[0.02] pointer-events-none" />
+          <div className="absolute inset-0 rounded-2xl border border-black/[0.04] pointer-events-none" />
 
           <div className="flex items-start gap-3">
             <span className="text-accent mt-0.5 shrink-0 opacity-80">

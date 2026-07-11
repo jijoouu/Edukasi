@@ -46,7 +46,7 @@ export default function Card({
       whileHover={{ y: -5 }}
       className="group relative"
     >
-      <div className="absolute inset-0 rounded-xl bg-gradient-to-b from-white/[0.06] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      <div className="absolute inset-0 rounded-xl bg-gradient-to-b from-black/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
       <div className={`
         relative rounded-xl overflow-hidden transition-all duration-300
         ${isCompact

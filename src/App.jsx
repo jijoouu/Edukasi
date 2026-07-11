@@ -7,6 +7,7 @@ import Scene4 from "./components/scenes/Scene4";
 import FeedbackPopup from "./components/popups/FeedbackPopup";
 import EdukasiPage from "./components/pages/EdukasiPage";
 import Modal from "./components/ui/Modal";
+import Navbar from "./components/ui/Navbar";
 import { scenarios } from "./data/contents";
 
 export default function App() {
@@ -98,14 +99,15 @@ export default function App() {
   const popupData = getPopupData();
 
   return (
-    <AnimatePresence mode="wait">
+    <>
+      <Navbar />
+      <AnimatePresence mode="wait">
       {scene === "minigame" && renderCurrentScene()}
 
       {scene === "edukasi" && (
         <EdukasiPage key="edukasi" onBackToHome={handleBackToHome} />
       )}
 
-      {/* Unified Feedback Popup */}
       <Modal
         key="feedbackModal"
         isOpen={scene === "popup"}
@@ -121,5 +123,6 @@ export default function App() {
         )}
       </Modal>
     </AnimatePresence>
+    </>
   );
 }
